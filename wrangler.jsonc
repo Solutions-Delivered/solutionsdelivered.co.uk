@@ -5,6 +5,8 @@
   // solutionsdelivered.co.uk is the only public host: no duplicate copy on *.workers.dev or preview URLs
   "workers_dev": false,
   "preview_urls": false,
+  // Workers Builds runs `wrangler preview` on non-main branches, which needs this block (empty is fine)
+  "previews": {},
   "assets": {
     "directory": "./static-src/dist",
     // Extensionless URLs, no trailing slash, as the Laravel site served them
