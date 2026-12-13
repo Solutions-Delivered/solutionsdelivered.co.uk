@@ -2,8 +2,8 @@
   "$schema": "./static-src/node_modules/wrangler/config-schema.json",
   "name": "solutionsdelivered",
   "compatibility_date": "2026-10-01",
-  // Reachable on *.workers.dev until cutover; no duplicate copies on preview URLs
-  "workers_dev": true,
+  // solutionsdelivered.co.uk is the only public host: no duplicate copy on *.workers.dev or preview URLs
+  "workers_dev": false,
   "preview_urls": false,
   "assets": {
     "directory": "./static-src/dist",
