@@ -18,9 +18,11 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: 24 # as Workers Builds uses
           cache: npm
           cache-dependency-path: static-src/package-lock.json
       - run: ./build.sh
       - run: npm run check
         working-directory: static-src
+      # Validates wrangler.jsonc; a dry run needs no Cloudflare credentials
+      - run: npx --yes wrangler@4 deploy --dry-run
