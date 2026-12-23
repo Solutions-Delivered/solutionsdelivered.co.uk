@@ -1,5 +1,13 @@
+# Matching is exact, so every rule needs a trailing-slash twin (npm run check enforces it)
 /solutions /consultancy 301
+/solutions/ /consultancy 301
 /how-we-work /how-it-works 301
+/how-we-work/ /how-it-works 301
 /get-started /contact 301
+/get-started/ /contact 301
 /packages /consultancy 301
+/packages/ /consultancy 301
 /careers / 301
+/careers/ / 301
+/guides/guides-system-placeholder /guides 301
+/guides/guides-system-placeholder/ /guides 301
