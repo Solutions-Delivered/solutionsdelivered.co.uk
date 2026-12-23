@@ -124,6 +124,12 @@ check(privacy.includes('Brevo') && privacy.includes('Cloudflare'), 'privacy list
 // ---- headers / redirects --------------------------------------------------
 check(/\/brochure\.pdf\s*\n(\s+.*\n)*?\s+X-Robots-Tag:\s*noindex/.test(read('_headers')), '_headers marks /brochure.pdf noindex');
 for (const [from, to] of redirects) check(resolves(to) , `redirect target missing: ${from} -> ${to}`);
+// Cloudflare matches _redirects exactly, so /old/ is a 404 unless it has its own rule
+for (const [from, to] of redirects) {
+  if (from.includes('*')) continue;
+  const twin = from.endsWith('/') ? from.slice(0, -1) : `${from}/`;
+  check(redirects.get(twin) === to, `redirect has no trailing-slash twin: ${from} needs ${twin} -> ${to}`);
+}
 
 console.log(failures ? `\n${failures} check(s) failed` : `ok: ${htmlFiles.length} html files, ${locs.length} sitemap URLs`);
 process.exit(failures ? 1 : 0);

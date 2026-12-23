@@ -7,12 +7,18 @@ it('returns 200 for the guides index', function () {
     $this->get(route('guides.index'))->assertOk();
 });
 
-it('lists the placeholder guide on the guides index, grouped by cluster', function () {
+it('lists a guide on the guides index, grouped by cluster', function () {
     $response = $this->get(route('guides.index'));
 
     $response->assertOk();
-    $response->assertSee('Placeholder guide', false);
-    $response->assertSee(config('guide_clusters.continuity.label'), false);
+    $response->assertSee('Do I need a CTO for my small business?', false);
+    $response->assertSee(config('guide_clusters.commercial-core.label'), false);
+});
+
+it('hides a cluster that has no guides on the guides index', function () {
+    $this->get(route('guides.index'))
+        ->assertOk()
+        ->assertDontSee(config('guide_clusters.continuity.label'), false);
 });
 
 it('returns 200 for every guide', function (string $slug) {
@@ -20,11 +26,11 @@ it('returns 200 for every guide', function (string $slug) {
 })->with('guide_slugs');
 
 it('renders the guide title and body on its show page', function () {
-    $response = $this->get(route('guides.show', 'guides-system-placeholder'));
+    $response = $this->get(route('guides.show', 'do-i-need-a-cto'));
 
     $response->assertOk();
-    $response->assertSee('Placeholder guide', false);
-    $response->assertSee('It is a placeholder, not a real guide.', false);
+    $response->assertSee('Do I need a CTO for my small business?', false);
+    $response->assertSee('Usually, no. If you run a business with 1 to 20 staff', false);
 });
 
 it('returns 404 for an unknown guide slug', function () {
@@ -38,12 +44,12 @@ it('includes Guides in the primary nav between How it works and About', function
     $response->assertSeeInOrder(['How it works', 'Guides', 'About'], false);
 });
 
-it('includes the guides index and the placeholder guide in the sitemap with a lastmod', function () {
+it('includes the guides index and a guide in the sitemap with a lastmod', function () {
     $response = $this->get('/sitemap.xml');
 
     $response->assertOk();
     $response->assertSee(route('guides.index'), false);
-    $response->assertSee(route('guides.show', 'guides-system-placeholder'), false);
+    $response->assertSee(route('guides.show', 'do-i-need-a-cto'), false);
 });
 
 // Guide front matter must carry every field the templates, schema and
@@ -95,10 +101,10 @@ it('renders valid, parseable JSON-LD on the guides index and a guide page', func
             ->and($decoded)->toHaveKey('@context')
             ->and($decoded['@context'])->toBe('https://schema.org');
     }
-})->with(['guides index' => ['/guides'], 'placeholder guide' => ['/guides/guides-system-placeholder']]);
+})->with(['guides index' => ['/guides'], 'guide page' => ['/guides/do-i-need-a-cto']]);
 
 it('emits Article schema on a guide page', function () {
-    $html = $this->get('/guides/guides-system-placeholder')->assertOk()->getContent();
+    $html = $this->get('/guides/do-i-need-a-cto')->assertOk()->getContent();
 
     preg_match_all('#<script type="application/ld\+json">(.*?)</script>#s', $html, $matches);
     $articleBlocks = collect($matches[1])
