@@ -139,6 +139,8 @@ An Eleventy 3 port of the public site lives in `static-src/`, built for Cloudfla
 - Serve locally: `npx wrangler@4 dev` from the repo root, then run parity against the printed URL.
 - Deploy: `npx wrangler deploy` from the repo root (config in `wrangler.jsonc`).
 - Workers Builds: root directory `/`, build command `./build.sh`, deploy command `npx wrangler deploy`.
+  Preview builds are off, so it builds main only. Pull requests are built and checked by
+  `.github/workflows/static-site.yml`.
 - Contact form posts to `https://form.solutionsdelivered.co.uk/`; thanks and error pages are `/contact/thanks` and `/contact/error`.
 - Redirects and headers: `static-src/public/_redirects` and `_headers`.
 
