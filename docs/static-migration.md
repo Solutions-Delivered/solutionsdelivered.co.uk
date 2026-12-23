@@ -25,7 +25,7 @@ Pest suite (replaced by a build check and a live parity check).
 
 ## Cutover
 
-1. Workers Builds on this repo, root `static-src/`, Worker `solutionsdelivered`.
+1. Workers Builds on this repo, root `/`, Worker `solutionsdelivered`.
 2. Parity check against the live site: every sitemap URL, title, H1,
    canonical, JSON-LD, images, word count within 1%.
 3. Delete the apex A record (rollback target: the old A record to cable),

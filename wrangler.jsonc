@@ -5,7 +5,7 @@
   // solutionsdelivered.co.uk is the only public host: no duplicate copy on *.workers.dev or preview URLs
   "workers_dev": false,
   "preview_urls": false,
-  // Workers Builds runs `wrangler preview` on non-main branches, which needs this block (empty is fine)
+  // Only used if preview builds are switched back on in Workers Builds: `wrangler preview` needs this block
   "previews": {},
   "assets": {
     "directory": "./static-src/dist",
