@@ -1,5 +1,6 @@
-# HTML is not listed: Workers static assets serve it with max-age=0, must-revalidate by default,
-# and _headers rules are cumulative so a catch-all would also apply to the assets below.
+# Rules are cumulative: a path gets the headers of every rule it matches. The catch-all at the end
+# matches the assets too, so keep Cache-Control out of it. HTML has no cache rule: Workers static
+# assets serve it with max-age=0, must-revalidate by default.
 
 # Fingerprinted via ?v= query, so safe to cache hard
 /assets/*
@@ -17,10 +18,13 @@
   X-Robots-Tag: noindex
   Cache-Control: public, max-age=3600
 
-# Security headers on every response (static sites review, 13 Dec 2026). HSTS starts at one day;
-# raise it to a year once nothing breaks. None of these headers is set by another rule above.
+# Security headers on every response. None of them is set by another rule above.
+# HSTS is one year for this host only: no includeSubDomains or preload, as other names under the
+# domain are not covered. The CSP limits framing, <base> and plugins only; it has no script rules,
+# so inline scripts, Alpine, analytics and Turnstile on /contact are not affected.
 /*
-  Strict-Transport-Security: max-age=86400
+  Strict-Transport-Security: max-age=31536000
+  Content-Security-Policy: frame-ancestors 'self'; base-uri 'self'; object-src 'none'
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   X-Frame-Options: SAMEORIGIN
