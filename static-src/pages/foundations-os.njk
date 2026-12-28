@@ -12,7 +12,7 @@ twitter_description: "A ready-built Claude workspace you set up once. Every chat
 {% set onSale = (product.on_sale or false) %}
 {% set buyUrl = (((product.checkout_url or none)) if onSale else none) %}
 {% set registerUrl = route('contact', { 'topic': 'foundations-os' }) %}
-{% set faqs = [{ 'question': 'Do I need Claude already, and which plan?', 'answer': 'Yes, and you will need at least a Claude Pro plan. The Foundations OS runs in Claude Cowork, which is not available on the free tier. If you have not used Claude yet, start there first, then come back. The value is in solving problems you have already hit.' }, { 'question': 'Where does my business data go? Can you see it?', 'answer': 'We never get access to your files or your data. The Foundations OS is just a workspace; we cannot see what you put in it. When you use it, your content is sent to Anthropic, the company behind Claude, because that is what powers Claude Cowork, the same as any normal Claude session. It does not pass through Solutions Delivered or Sam at any point.' }, { 'question': 'What if I am not technical?', 'answer': 'You do not write any code. The setup, and everything after it, is a conversation in plain English. You can talk rather than type.' }, { 'question': 'Can I add my own workflows?', 'answer': 'Absolutely, and we would love to see what you build. Describe a workflow in plain English and the OS writes it into a skill you can reuse, so the workspace grows with how you work. If you come up with something clever, tell us. We are keen to feature and promote the best workflows our buyers create.' }, { 'question': 'What is the difference between this and AI Foundations?', 'answer': 'The Foundations OS is the self-serve version: you set it up yourself in one sitting. AI Foundations (£1,500 + VAT) is the done-with-you build. Over four weekly evening calls we work alongside you to get it genuinely right, then run you through the activities and homework that turn it into a habit. You finish with a workspace built to a higher standard and the confidence to use it every day. The Foundations OS is included.' }, { 'question': 'What is your refund policy?', 'answer': 'Covered by the 30-day One-Workflow Guarantee above. If your AI is not doing at least one piece of work noticeably better within 30 days, we fix it with you or refund you in full.' }] %}
+{% set faqs = [{ 'question': 'Do I need Claude already, and which plan?', 'answer': 'Yes, and you will need at least a Claude Pro plan. The Foundations OS runs in Claude Cowork, which is not available on the free tier. If you have not used Claude yet, start there first, then come back. The value is in solving problems you have already hit.' }, { 'question': 'Where does my business data go? Can you see it?', 'answer': 'We never get access to your files or your data. The Foundations OS is just a workspace; we cannot see what you put in it. When you use it, your content is sent to Anthropic, the company behind Claude, because that is what powers Claude Cowork, the same as any normal Claude session. It does not pass through Solutions Delivered or Sam at any point.' }, { 'question': 'What if I am not technical?', 'answer': 'You do not write any code. The setup, and everything after it, is a conversation in plain English. You can talk rather than type.' }, { 'question': 'Can I add my own workflows?', 'answer': 'Absolutely, and we would love to see what you build. Describe a workflow in plain English and the OS writes it into a skill you can reuse, so the workspace grows with how you work. If you come up with something clever, tell us. We are keen to feature and promote the best workflows our buyers create.' }, { 'question': 'What is your refund policy?', 'answer': 'Covered by the 30-day One-Workflow Guarantee above. If your AI is not doing at least one piece of work noticeably better within 30 days, we fix it with you or refund you in full.' }] %}
 {% block schema %}
 {{ schema_breadcrumb({ items: [{ 'name': 'Home', 'url': route('home') }, { 'name': 'The Foundations OS' }] }) }}
 {# Laravel 13 compiles a literal at-context key as a Blade
@@ -56,8 +56,8 @@ twitter_description: "A ready-built Claude workspace you set up once. Every chat
                 {% else %}
                     {% call button({ href: registerUrl }) %}Register your interest{% endcall %}
                 {% endif %}
-                {% call button({ variant: 'link', href: route('ai-foundations') }) %}
-                    Rather have it built with you?
+                {% call button({ variant: 'link', href: route('contact') }) %}
+                    Rather talk to us first?
                     <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m0 0-5-5m5 5-5 5" />
                     </svg>
@@ -290,10 +290,9 @@ twitter_description: "A ready-built Claude workspace you set up once. Every chat
 <section id="buy" class="mx-auto max-w-6xl scroll-mt-20 px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
     <div class="mx-auto max-w-2xl text-center">
         {% call eyebrow({ class: 'mb-3' }) %}Get the Foundations OS{% endcall %}
-        <h2 class="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">One payment. The done-with-you version is £1,500 + VAT.</h2>
+        <h2 class="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">One payment, yours to keep</h2>
         <p class="mx-auto mt-4 max-w-2xl leading-relaxed text-muted">
-            With AI Foundations we build it with you over four weeks and coach you until it is right. The Foundations
-            OS gives you the same workspace to set up in your own time, for a fraction of that.
+            You get the whole workspace to set up in your own time, in 20 to 40 minutes. Updates are included.
         </p>
     </div>
 
@@ -307,10 +306,6 @@ twitter_description: "A ready-built Claude workspace you set up once. Every chat
                         <span class="shrink-0 font-mono text-xs text-muted">{{ value }}</span>
                     </div>
                 {% endfor %}
-                <div class="flex justify-between gap-4 border-t-2 border-ink py-3 text-sm font-medium text-ink">
-                    <span>AI Foundations: we build it with you over four weeks and coach you to nail it</span>
-                    <span class="shrink-0 font-mono text-xs">£1,500 + VAT</span>
-                </div>
             </div>
         {% endcall %}
 

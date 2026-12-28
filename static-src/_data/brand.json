@@ -30,11 +30,6 @@
       "path": "/foundations-os"
     },
     {
-      "route": "ai-foundations",
-      "label": "AI Foundations",
-      "path": "/ai-foundations"
-    },
-    {
       "route": "how-it-works",
       "label": "How it works",
       "path": "/how-it-works"

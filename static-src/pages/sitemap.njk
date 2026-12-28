@@ -18,7 +18,6 @@ eleventyExcludeFromCollections: true
     { loc: route('privacy'), file: 'privacy', freq: 'yearly', prio: '0.3' },
     { loc: route('terms'), file: 'terms', freq: 'yearly', prio: '0.3' }
 ] %}
-{# AI Foundations is a noindex holding state and is intentionally omitted. #}
 {%- for e in entries %}
     <url>
         <loc>{{ e.loc }}</loc>
