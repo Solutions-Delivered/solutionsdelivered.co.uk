@@ -8,7 +8,7 @@ twitter_description: "Tell us what you are trying to do with AI, or about the IT
 ---
 {% extends "layouts/app.njk" %}
 {% from "components.njk" import button, card, eyebrow, faq, faq_item, offer_card, page_header, process_step, section_heading, brand_monogram, schema_breadcrumb, error_page, field with context %}
-{% set topics = { 'ai-foundations': 'AI Foundations', 'foundations-os': 'The Foundations OS' } %}
+{% set topics = { 'foundations-os': 'The Foundations OS' } %}
 {% set packageNames = packages | packageNames %}
 {% block schema %}
 {{ schema_breadcrumb({ items: [{ 'name': 'Home', 'url': route('home') }, { 'name': 'Contact' }] }) }}

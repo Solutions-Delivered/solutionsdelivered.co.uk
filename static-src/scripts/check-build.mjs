@@ -23,7 +23,7 @@ const exists = (rel) => fs.existsSync(path.join(dist, rel));
 // ---- expected pages -------------------------------------------------------
 const guideSlugs = fs.readdirSync(path.resolve('..', 'content', 'guides')).filter((f) => f.endsWith('.md'))
   .map((f) => /^slug:\s*(\S+)/m.exec(fs.readFileSync(path.resolve('..', 'content', 'guides', f), 'utf8'))[1].replace(/["']/g, ''));
-const pages = ['', 'ai-foundations', 'foundations-os', 'how-it-works', 'consultancy', 'outsourced-it-director', 'guides', 'about',
+const pages = ['', 'foundations-os', 'how-it-works', 'consultancy', 'outsourced-it-director', 'guides', 'about',
   'contact', 'contact/thanks', 'contact/error', 'privacy', 'terms', 'thank-you/foundations-os', ...guideSlugs.map((s) => `guides/${s}`)];
 for (const p of pages) check(exists(path.join(p, 'index.html')), `page missing: /${p}`);
 for (const f of ['404.html', 'sitemap.xml', 'llms.txt', 'robots.txt', 'brochure.pdf', 'logo.svg', 'logo.png', 'logo@2x.png', 'og-image.png', '_redirects', '_headers', 'assets/app.css', 'assets/app.js', 'assets/alpine.js']) {
@@ -57,6 +57,13 @@ function resolves(urlPath) {
   return exists(rel) && fs.statSync(path.join(dist, rel)).isFile() || exists(rel + '.html') || exists(path.join(rel, 'index.html'));
 }
 
+// Retired pages: only the redirect may remain
+const RETIRED = ['ai-foundations'];
+for (const r of RETIRED) {
+  check(!exists(r), `retired page is back: /${r}`);
+  check(redirects.has(`/${r}`), `retired page has no redirect: /${r}`);
+}
+
 const LEFTOVER = /(\{\{|\}\}|\{%|%\}|\{!!|!!\}|<x-|<\/x-|MANUAL|(^|[\s>])@(extends|section|endsection|yield|include|foreach|endforeach|if|elseif|else|endif|unless|endunless|php|endphp|push|endpush|stack|csrf|honeypot|vite|props|error|enderror)\b)/m;
 
 for (const file of htmlFiles) {
@@ -75,6 +82,7 @@ for (const file of htmlFiles) {
       const clean = u.split('#')[0].split('?')[0];
       if (clean === '') continue;
       check(clean.startsWith('/') && resolves(clean), `broken link in ${rel}: ${u}`);
+      check(!RETIRED.includes(clean.replace(/^\/|\/$/g, '')), `link to a retired page in ${rel}: ${u}`);
     }
   }
 }

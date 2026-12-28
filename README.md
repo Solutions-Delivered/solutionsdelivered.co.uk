@@ -9,13 +9,9 @@ WCAG 2.2 AA in both light and dark themes.
 Solutions Delivered leads with its productised AI offer and keeps its consultancy work
 as proof of competence:
 
-- **AI Foundations**: a done-with-you build of an AI workspace that knows your business
-- **The Foundations OS**: the self-serve version of the same workspace
+- **The Foundations OS**: a self-serve AI workspace that knows your business
 - **Consultancy**: web and software development, service management, project management
   and business change
-
-The AI Foundations and Foundations OS pages currently ship as noindex holding states
-while the product spec is finalised.
 
 ## Technology stack
 
@@ -38,9 +34,9 @@ in [DESIGN.md](DESIGN.md), the single source of truth. In short:
 
 ## Pages
 
-Home, AI Foundations, The Foundations OS, How it works, Consultancy, About, Contact, plus
+Home, The Foundations OS, How it works, Consultancy, About, Contact, plus
 Privacy and Terms. Retired URLs (`/solutions`, `/how-we-work`, `/get-started`, `/packages`,
-`/careers`) 301-redirect to their replacements.
+`/careers`, `/ai-foundations`) 301-redirect to their replacements.
 
 ## Installation
 

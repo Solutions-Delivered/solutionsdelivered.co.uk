@@ -10,7 +10,6 @@ const SITE = 'https://solutionsdelivered.co.uk';
 const ROUTES = {
   home: '/',
   'foundations-os': '/foundations-os',
-  'ai-foundations': '/ai-foundations',
   'how-it-works': '/how-it-works',
   'outsourced-it-director': '/outsourced-it-director',
   consultancy: '/consultancy',

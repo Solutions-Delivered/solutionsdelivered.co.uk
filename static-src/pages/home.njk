@@ -64,7 +64,7 @@ twitter_description: "We help small businesses get real, daily value from AI, an
 
 {# Offer ladder #}
 <section class="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8" aria-labelledby="offer-heading">
-    {% call section_heading({ id: 'offer-heading', eyebrow: 'What we offer', lead: 'Two ways to get there, depending on whether you would rather do it yourself or build it with us.' }) %}
+    {% call section_heading({ id: 'offer-heading', eyebrow: 'What we offer', lead: 'Two ways to work with us: an AI workspace you set up yourself, or a project we deliver with you.' }) %}
         Start where it suits you
     {% endcall %}
 
@@ -72,12 +72,12 @@ twitter_description: "We help small businesses get real, daily value from AI, an
     <div class="mt-10 grid gap-6 sm:grid-cols-2">
         {{ offer_card({ name: 'The Foundations OS', promise: 'A ready-built Claude workspace you set up once. From then on every chat opens already knowing your business.', price: '£197', priceNote: ('+ VAT, one-time' if fosOnSale else '+ VAT · launching soon'), href: route('foundations-os'), cta: ('Get the Foundations OS' if fosOnSale else 'Register your interest'), items: ['A self-serve workspace you download and set up in 20 to 40 minutes', 'Capture your business once, then every chat already knows it', 'For owners who already use Claude and want to move quickly'] }) }}
 
-        {{ offer_card({ name: 'AI Foundations', promise: 'A guided, four-week build of the same workspace, done with you in a small group.', href: route('ai-foundations'), cta: 'What\'s coming', recommended: true, items: ['One evening call a week, recorded, in a small group', 'We build each layer with you, with light homework between', 'You finish with the workspace built and the habit of using it'] }) }}
+        {{ offer_card({ name: 'Consultancy', promise: 'The IT, web and project delivery we have done for fifteen years, scoped and delivered with you.', href: route('consultancy'), cta: 'See what we deliver', items: ['Web and software development, and service management', 'Project management and business change, not always about IT', 'Fixed-scope engagements, or a scope written around what you need'] }) }}
     </div>
 
     <p class="mt-6 text-sm text-muted">
         Prices are shown ex-VAT.
-        {{ ('The Foundations OS is available now; AI Foundations is being finalised.' if fosOnSale else 'The Foundations OS is launching shortly and AI Foundations is being finalised.') }}
+        {{ 'The Foundations OS is available now.' if fosOnSale else 'The Foundations OS is launching shortly.' }}
         Not sure which fits? <a href="{{ route('contact') }}" class="text-blue hover:text-blue-deep">Tell us what you are after</a>
         and we will point you to the right one.
     </p>

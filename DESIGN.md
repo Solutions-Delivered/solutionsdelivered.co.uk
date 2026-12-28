@@ -100,7 +100,7 @@ Full rules in `context/voice-principles.md` and `context/anti-ai-style.md`. The 
 Move the site onto the current productised-AI story. The canonical product spec is `products/product-definitions.md`; do not restate prices or inclusions here, link the build to that file. In summary the offer ladder is:
 
 - **The Foundations OS**: self-serve download (£197–297 ex-VAT). The spearhead.
-- **AI Foundations**: 4-week done-with-you cohort (£1,500 ex-VAT; founding £750 ex-VAT).
+- **AI Foundations**: retired 28 Dec 2026, page redirects to Consultancy. The proposals below that mention it are kept as history.
 - Planned later: the AI Operating System, the Operator's Room, Done-For-You. (Show only what is sellable; do not advertise unbuilt tiers as live.)
 
 The free top of funnel is the Practically AI newsletter and the Digital Employee Blueprint, which live primarily on SamJenkins.com; Solutions Delivered links to them and hosts the offer and checkout.
